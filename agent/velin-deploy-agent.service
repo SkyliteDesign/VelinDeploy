@@ -1,0 +1,15 @@
+[Unit]
+Description=VelinDeploy Remote Agent
+After=network.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/velin-deploy/agent.env
+WorkingDirectory=/opt/velin-deploy-agent
+ExecStart=/usr/bin/python3 /opt/velin-deploy-agent/agent.py
+Restart=always
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

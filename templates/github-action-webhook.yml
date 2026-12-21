@@ -1,0 +1,21 @@
+name: VelinDeploy Webhook
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger VelinDeploy
+        env:
+          WEBHOOK_URL: ${{ secrets.VELINDEPLOY_WEBHOOK_URL }}
+          WEBHOOK_SECRET: ${{ secrets.VELINDEPLOY_WEBHOOK_SECRET }}
+        run: |
+          payload='{"ref":"refs/heads/main"}'
+          sig="sha256=$(printf '%s' "$payload" | openssl dgst -sha256 -hmac "$WEBHOOK_SECRET" | awk '{print $2}')"
+          curl -sf -X POST "$WEBHOOK_URL" \
+            -H "Content-Type: application/json" \
+            -H "X-Hub-Signature-256: $sig" \
+            -d "$payload"

@@ -1,0 +1,19 @@
+name: static-site
+path: /var/www/static-site
+git:
+  remote: origin
+  branch: main
+backup:
+  enabled: true
+  dir: /var/www/backups/velindeploy
+  keep: 5
+deploy:
+  script: scripts/deploy-production.sh
+  timeout_seconds: 300
+health:
+  url: https://example.com/
+  retries: 3
+rollback:
+  on_health_failure: true
+  restore_files: true
+  git_reset: true

@@ -1,0 +1,5 @@
+projects:
+  my-app:
+    path: /var/www/my-app
+    branch: main
+    webhook_secret: "set-via-env-or-replace"

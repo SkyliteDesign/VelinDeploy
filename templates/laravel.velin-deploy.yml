@@ -1,0 +1,20 @@
+name: laravel-app
+path: /var/www/laravel-app
+git:
+  remote: origin
+  branch: main
+backup:
+  enabled: true
+  dir: /var/www/backups/velindeploy
+  keep: 10
+  db_command: php artisan db:show --json 2>/dev/null || mysqldump -u"$DB_USER" -p"$DB_PASS" "$DB_NAME"
+deploy:
+  script: scripts/deploy-production.sh
+  timeout_seconds: 900
+health:
+  url: https://example.com/up
+  retries: 3
+rollback:
+  on_health_failure: true
+  restore_files: true
+  git_reset: true

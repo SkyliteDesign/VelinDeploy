@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "velin-deploy"
+version = "0.3.0"
+description = "VelinDeploy — Git Pull, Backup, Deploy, Rollback, Health Check, Status, Doctor"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "typer>=0.12.0",
+    "pyyaml>=6.0",
+    "httpx>=0.27.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+velin-deploy = "velindeploy.cli:app"
+
+[tool.setuptools.packages.find]
+include = ["velindeploy*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

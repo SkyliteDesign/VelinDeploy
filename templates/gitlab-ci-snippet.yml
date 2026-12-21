@@ -1,0 +1,6 @@
+deploy_production:
+  stage: deploy
+  only:
+    - main
+  script:
+    - curl -sf -X POST "$VELINDEPLOY_WEBHOOK_URL" -H "X-Gitlab-Token: $VELINDEPLOY_WEBHOOK_SECRET" -d '{}'
