@@ -1,0 +1,25 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  github-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          body: |
+            VelinDeploy ${{ github.ref_name }}
+
+            Deutsch: Git Pull, Backup, Deploy, Health Check und Rollback.
+            English: Git pull, backup, deploy, health check, and rollback.
+
+            Clone: `git clone https://github.com/SkyliteDesign/VelinDeploy.git`
